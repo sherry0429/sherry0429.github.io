@@ -13,7 +13,7 @@
 ## 技术栈与构建
 
 - Jekyll 3.10 + minima 2.5.1，由 GitHub Pages（`github-pages` 232）构建；仓库没有 Gemfile/Gemfile.lock，也没有 GitHub Actions workflow，推送到 `main` 后由 GitHub Pages 按分支发布方式自动构建。
-- `_config.yml` 启用了 `jekyll-feed`、`jekyll-sitemap`、`jekyll-seo-tag`，并设置了 `_novels` collection、`lang: zh-CN`、`url` 和 `exclude: [AGENTS.md]`；所有文章/页面都有显式 front matter，不再依赖 `jekyll-optional-front-matter` 或 `titles_from_headings`。
+- `_config.yml` 启用了 `jekyll-feed`、`jekyll-sitemap`、`jekyll-seo-tag`，并设置了 `_novels` collection、`lang: zh-CN`、`url`、`future: true` 和 `exclude: [AGENTS.md]`；所有文章/页面都有显式 front matter，不再依赖 `jekyll-optional-front-matter` 或 `titles_from_headings`。
 - 本地预览：安装 Jekyll 3.10、minima 2.5.1、`jekyll-feed`、`jekyll-sitemap`、`jekyll-seo-tag`、`kramdown-parser-gfm` 后运行 `jekyll build` 或 `jekyll serve`；也可以使用 `github-pages` gem。构建产物在 `_site/`，不要提交。
 - IP 语言判定由 `js/main.js` 在浏览器端请求 `https://api.country.is/`，失败时回退 `https://ipapi.co/json/`；结果缓存在 `sessionStorage`，手动选择写入 `localStorage`。GitHub Pages 是静态站点，没有服务端 IP 判定。
 
@@ -54,9 +54,10 @@
 - `tags` 用于归档的标签分组，请使用有意义的英文标签（如 `Kubernetes`、`Storage`、`Networking`）；不要写单数 `tag`（小说才用 `tag`）。
 - 正文中文；代码块标注语言，服务端使用 Rouge 高亮；图片可直接引用 GitHub asset 外链。
 - 写作时避免“不是……而是”句式和比喻，使用直接、具体的陈述；每个主题拆成系列文章，按时间从易到难。
+- 算法文章给出原理、复杂度分析和可运行 Go 代码；代码块标注 `go`。代码中出现 Liquid 特殊字符（如 `{{`）时，用 `{% raw %}` 包裹。
 - 文章会进入首页/归档和上一篇/下一篇导航；归档同时支持按年/月和按标签查看。
 - 博客正文不要求双语；新增文章按原文语言写作即可，UI 文案由 `bilingual.html` 提供中英两版。
-- 2026 年系列按 C1K/C10K、DaemonSet 节点监控、MiniMind IP 地理玩具模型、IP 维度数据库四条线展开，按日期从基础到进阶排列；目前共 50 篇，其中 2026 系列 47 篇。
+- 2026 年系列按 C1K/C10K、DaemonSet 节点监控、MiniMind IP 地理玩具模型、IP 维度数据库四条线展开，按日期从基础到进阶排列；另有算法与数据结构系列 12 篇。目前共 62 篇，其中 2026 系列 59 篇。
 
 ### 小说章节
 
