@@ -1,0 +1,119 @@
+/* Rouge syntax highlighting — warm, low-contrast palette for long-form reading. */
+
+.highlight {
+  background: #171411;
+  color: #f1e9dc;
+}
+
+.highlight .c,
+.highlight .ch,
+.highlight .cd,
+.highlight .cm,
+.highlight .cp,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs {
+  color: #8b8173;
+  font-style: italic;
+}
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt {
+  color: #e08a5b;
+}
+
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .sd,
+.highlight .s2,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1,
+.highlight .ss {
+  color: #a8c7a1;
+}
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .il,
+.highlight .mo,
+.highlight .mx {
+  color: #d9b26f;
+}
+
+.highlight .na,
+.highlight .nb,
+.highlight .bp,
+.highlight .nc,
+.highlight .no,
+.highlight .nd,
+.highlight .ni,
+.highlight .ne,
+.highlight .nf,
+.highlight .fm,
+.highlight .nl,
+.highlight .nn,
+.highlight .nt,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm {
+  color: #c9a7eb;
+}
+
+.highlight .o,
+.highlight .ow,
+.highlight .p,
+.highlight .pi {
+  color: #cfc3b3;
+}
+
+.highlight .gh,
+.highlight .gu {
+  color: #e08a5b;
+  font-weight: 600;
+}
+
+.highlight .gd {
+  color: #e07a7a;
+}
+
+.highlight .gi {
+  color: #a8c7a1;
+}
+
+.highlight .ge {
+  font-style: italic;
+}
+
+.highlight .gs {
+  font-weight: 600;
+}
+
+.highlight .err {
+  color: #e07a7a;
+}
+
+.highlight .w {
+  color: #6f665a;
+}
+
+.highlight .lineno {
+  color: #6f665a;
+  user-select: none;
+}

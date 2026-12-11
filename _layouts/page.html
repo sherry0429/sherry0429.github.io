@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="page">
+  <header class="page-header">
+    <p class="eyebrow">{{ page.eyebrow | default: "Page" }}</p>
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {% if page.description %}
+      <p class="page-description">{{ page.description | escape }}</p>
+    {% endif %}
+  </header>
+
+  <div class="page-content prose">
+    {{ content }}
+  </div>
+</article>

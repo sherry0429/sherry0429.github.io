@@ -1,4 +1,9 @@
-# windows底部的bar（资源管理器）无法点击的问题解决
+---
+layout: post
+title: "Windows 任务栏（资源管理器）无法点击的问题解决"
+description: "Windows 任务栏反复卡死、无法点击时的排查与修复记录。"
+tags: [Windows, Troubleshooting]
+---
 
 自从升了几次windows之后，底部的资源管理器经常出现无法点击的情况，一直点击它，就会重启。
 

@@ -1,6 +1,8 @@
 ---
 layout: page
-title: Resume
+title: "Résumé"
+description: "Backend engineer with a focus on secure, data-intensive systems and cloud architecture."
+eyebrow: "Profile"
 ---
 
 ## Vita est sicut iter adversum, et ego sum tantummodo viator vulgaris in hoc itinere.
@@ -19,8 +21,12 @@ title: Resume
 | **CI / CD**                                     | ![Apache Subversion](https://img.shields.io/badge/subversion-%23809CC9.svg?style=flat&logo=subversion&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat&logo=git&logoColor=white)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Databases / MQ**                                   | ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=flat&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=flat&logo=redis&logoColor=white)  ![ClickHouse](https://img.shields.io/badge/Clickhouse-e6e600?style=flat&logo=clickhouse&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=flat&logo=mysql&logoColor=white)  ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-000?style=flat&logo=apachekafka) ![Apache Flink](https://img.shields.io/badge/Apache%20Flink-E6526F?style=flat&logo=Apache%20Flink&logoColor=white)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
-<div style="display: flex;">
-  <img src="https://count.getloli.com/get/@:sherry0429?theme=rule34" alt=":sherry0429" height="100px"/>
-  <img src="https://github-readme-stats.vercel.app/api?username=sherry0429&show_icons=true&theme=dark&include_all_commits=true&count_private=true&hide_rank=true&show_owner=true&bg_color=ffffff&title_color=3CB371&text_color=3CB371&hide_border=true" style="width: 45%; height: auto;">
+<div class="resume-social">
+  <img class="resume-counter" src="https://count.getloli.com/get/@:sherry0429?theme=rule34" alt="Profile visit counter" height="100" loading="lazy" decoding="async"/>
+  <a class="github-profile" href="https://github.com/sherry0429" target="_blank" rel="noopener noreferrer">
+    <span class="github-profile-label">GitHub</span>
+    <span class="github-profile-handle">@sherry0429</span>
+    <span class="github-profile-arrow" aria-hidden="true">↗</span>
+  </a>
 </div>
 

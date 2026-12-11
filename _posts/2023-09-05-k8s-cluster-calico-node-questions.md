@@ -1,4 +1,9 @@
-# 如何解决k8s集群calico节点一直处于 0/1 running的情况
+---
+layout: post
+title: "如何解决 k8s 集群 calico 节点一直处于 0/1 Running 的情况"
+description: "使用 kubeasz 添加节点后 calico Pod 无法就绪的排查思路与解决方法。"
+tags: [Kubernetes, Networking, Calico]
+---
 
 这里专指使用：https://github.com/easzlab/kubeasz  安装的k8s集群，
 

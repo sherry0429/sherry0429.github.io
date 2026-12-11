@@ -1,13 +1,16 @@
-<hr>
-<div class="post_navi">
-  {%- if page.previous.url -%}
-  <a class="post_navi-item nav_prev" href="{{ page.previous.url }}" title="{{ page.previous.title }}">
-    <div class="post_navi-arrow">&lt;</div><div class="post_navi-label">Previous Post</div><div><span>{{ page.previous.title }}</span></div>
-  </a>
-  {%- endif -%}
-  {%- if page.next.url -%}
-  <a class="post_navi-item nav_next" href="{{ page.next.url }}" title="{{ page.next.title }}">
-    <div class="post_navi-arrow">&gt;</div><div class="post_navi-label">Next Post</div><div><span>{{ page.next.title }}</span></div>
-  </a>
-  {%- endif -%}
-</div>
+{% if page.previous.url or page.next.url %}
+  <nav class="post-nav" aria-label="{% if page.collection == 'novels' %}Chapter navigation{% else %}Post navigation{% endif %}">
+    {% if page.previous.url %}
+      <a class="post-nav-card post-nav-prev" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav-label">{% if page.collection == 'novels' %}Previous chapter{% else %}Previous note{% endif %}</span>
+        <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+      </a>
+    {% endif %}
+    {% if page.next.url %}
+      <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav-label">{% if page.collection == 'novels' %}Next chapter{% else %}Next note{% endif %}</span>
+        <span class="post-nav-title">{{ page.next.title | escape }}</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

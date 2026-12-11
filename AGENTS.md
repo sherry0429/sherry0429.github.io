@@ -7,33 +7,39 @@
 - 这是 `sherry0429` 的个人博客：Jekyll 静态站点，线上为 GitHub Pages 用户站点 <https://sherry0429.github.io/>。
 - 远程仓库：`https://github.com/sherry0429/sherry0429.github.io.git`，默认分支 `main`，`main` 即发布分支。
 - 内容以中文为主：Kubernetes/运维笔记、Windows 使用技巧、小说《逆旅》章节、个人简历。
-- 站点使用 minima 主题，并覆盖了文章布局、分享按钮、上一篇/下一篇导航和代码高亮资源。
+- 站点以 Jekyll + minima 作为兜底，文章/页面布局、导航、归档、404 和视觉样式均由仓库内的自定义 `_layouts`、`_includes`、`css/`、`js/` 覆盖。
 
 ## 技术栈与构建
 
 - Jekyll 3.10 + minima 2.5.1，由 GitHub Pages（`github-pages` 232）构建；仓库没有 Gemfile/Gemfile.lock，也没有 GitHub Actions workflow，推送到 `main` 后由 GitHub Pages 按分支发布方式自动构建。
-- `_config.yml` 启用了 `jekyll-feed`、`jekyll-sitemap`，并设置了 `titles_from_headings` 和 `_novels` collection。
-- 站点还依赖 GitHub Pages 默认启用的插件：`jekyll-optional-front-matter`、`jekyll-default-layout`、`jekyll-titles-from-headings`、`jekyll-relative-links`。因此不少文章/页面没有 front matter，仍能按线上方式渲染。
-- 不要假设直接运行 `jekyll build` 就能得到线上效果：裸 Jekyll 缺少上述 GitHub Pages 默认插件。需要本地预览时，用 `github-pages` gem（临时 Gemfile）或 Docker 安装同一套依赖。
-- `_site/` 已在 `.gitignore` 中，不要提交构建产物。
+- `_config.yml` 启用了 `jekyll-feed`、`jekyll-sitemap`、`jekyll-seo-tag`，并设置了 `_novels` collection、`lang: zh-CN`、`url` 和 `exclude: [AGENTS.md]`；所有文章/页面都有显式 front matter，不再依赖 `jekyll-optional-front-matter` 或 `titles_from_headings`。
+- 本地预览：安装 Jekyll 3.10、minima 2.5.1、`jekyll-feed`、`jekyll-sitemap`、`jekyll-seo-tag`、`kramdown-parser-gfm` 后运行 `jekyll build` 或 `jekyll serve`；也可以使用 `github-pages` gem。构建产物在 `_site/`，不要提交。
 
 ## 目录与职责
 
 | 路径 | 作用 |
 | --- | --- |
-| `_config.yml` | 站点标题、作者、主题、插件、collection、post 默认 tags |
+| `_config.yml` | 站点标题、作者、语言、URL、插件、collection、AGENTS 排除规则 |
 | `_posts/` | 博客文章，文件名 `YYYY-MM-DD-slug.md` |
 | `_novels/` | 小说《逆旅》章节 collection |
-| `_layouts/post.html` | 覆盖 minima 的文章布局，接入 `css/override.css`、分享链接、上一篇/下一篇 |
-| `_includes/head.html` | SEO、feed、highlight.js 资源 |
-| `_includes/sharelinks.html` | 分享按钮 |
+| `_layouts/default.html` | 全站 HTML 外壳、主题初始化、阅读进度和脚本入口 |
+| `_layouts/page.html` | 普通页面布局 |
+| `_layouts/home.html` | 首页布局 |
+| `_layouts/post.html` | 文章/小说章节布局，接入阅读时间、分享和上下篇导航 |
+| `_layouts/404.html` | 自定义 404 布局 |
+| `_includes/head.html` | SEO、feed、CSS、favicon 和主题启动脚本 |
+| `_includes/header.html` / `footer.html` | 全站导航、主题切换、移动菜单和页脚 |
+| `_includes/sharelinks.html` | 可访问的分享按钮 |
 | `_includes/navlinks.html` | 上一篇/下一篇导航 |
-| `archive.md` | 按 tag 分组的文章归档页 |
+| `_includes/reading-time.html` | 阅读时间估算 |
+| `archive.md` | 归档页：按年/月分组，并可切换到按标签分组 |
 | `novels.md` | 小说目录页，遍历 `site.novels` |
 | `resume.md` | 简历页 |
-| `index.md` | 首页正文 |
-| `css/override.css` | 覆盖样式 |
-| `js/highlightjs/` | highlight.js 10.5.0 及 plaintext/powershell/tsql 语言包 |
+| `index.md` | 首页：英文个人介绍、精选文章和关注领域 |
+| `404.html` | 自定义 404 页面 |
+| `css/site.css` / `css/syntax.css` | 全站设计系统和 Rouge 语法高亮主题 |
+| `js/main.js` | 主题切换、移动菜单、复制代码、阅读进度、滚动显现、归档标签页 |
+| `favicon.svg` | 站点图标 |
 | `googleed1a13ecdc9c7dc6.html` | Google 站点验证文件，勿删改 |
 
 ## 内容约定
@@ -41,10 +47,10 @@
 ### 博客文章
 
 - 新建：`_posts/YYYY-MM-DD-slug.md`。
-- 现有文章多数不带 front matter：标题由 `jekyll-titles-from-headings` 取正文第一个 `#` 标题；`_config.yml` 的 defaults 会给所有 post 加 `tags: Other`。
-- 如需显式 front matter，使用 `layout: post`、`title`、`tags`；普通文章不要写单数 `tag`（小说才用 `tag`）。
-- 正文中文；代码块标注语言；图片可直接引用 GitHub asset 外链。
-- 文章会进入首页/归档和上一篇/下一篇导航；归档按 `site.tags` 分组。
+- 每篇文章都使用显式 front matter：`layout: post`、`title`、`description`、`tags`；正文不要再重复一级标题，布局会渲染 `title`。
+- `tags` 用于归档的标签分组，请使用有意义的英文标签（如 `Kubernetes`、`Storage`、`Networking`）；不要写单数 `tag`（小说才用 `tag`）。
+- 正文中文；代码块标注语言，服务端使用 Rouge 高亮；图片可直接引用 GitHub asset 外链。
+- 文章会进入首页/归档和上一篇/下一篇导航；归档同时支持按年/月和按标签查看。
 
 ### 小说章节
 
@@ -63,12 +69,12 @@
 
 ## 修改约定
 
-- 主题定制优先通过 `_layouts/`、`_includes/`、`css/override.css` 覆盖，不要修改 gem 内的主题文件。
-- 站内资源使用根路径（`/css/...`、`/js/...`），因为这是用户站点 `sherry0429.github.io`，不是 project pages 的子路径站点。
+- 主题定制优先通过 `_layouts/`、`_includes/`、`css/`、`js/` 覆盖，不要修改 gem 内的主题文件。
+- 站内资源使用 `relative_url` 生成路径，兼容用户站点根路径和未来可能的自定义域名。
 - 新增 Jekyll 插件前确认 GitHub Pages 支持；不支持的插件需要本地构建后推送静态文件。
-- `_config.yml` 已关闭 kramdown 的语法高亮，改用 highlight.js。`_includes/head.html` 目前只加载 core + plaintext/powershell/tsql；新增其他语言时补对应语言包。
-- 已知问题：`highlightAll()` 在 `head` 中立即执行，此时正文尚未解析，实际不会给代码块加高亮；如需修复，改为 `DOMContentLoaded` 后调用。
-- `AGENTS.md` 会被 GitHub Pages 当作普通页面发布到 `/AGENTS.html`，并出现在站点导航；修改一级标题会改变导航文字。
+- 代码高亮由 Rouge 服务端完成，`_config.yml` 不要重新关闭 kramdown 高亮；样式在 `css/syntax.css`，新增语言无需额外 JS 包。
+- `AGENTS.md` 已通过 `_config.yml` 的 `exclude` 排除，不会发布到 `/AGENTS.html`，也不在站点导航中。
+- 交互逻辑集中在 `js/main.js`：主题切换、移动菜单、复制代码、阅读进度、滚动显现、归档标签页。修改时保持键盘可访问性和 `prefers-reduced-motion` 支持。
 - 不要删除 `.dsh-cloud.json`（工作区插件标记）和 `googleed1a13ecdc9c7dc6.html`。
 
 ## 工作区与 Git
