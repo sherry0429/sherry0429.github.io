@@ -11,19 +11,19 @@ description: "Backend engineer with years of experience in finance and security,
     <span data-lang="en">Backend engineering · Finance · Security</span>
   </p>
 
-  <h1 class="hero-title">
-    <span data-lang="zh">安静的系统。<br><em>认真的规模。</em></span>
-    <span data-lang="en">Quiet systems.<br><em>Serious scale.</em></span>
+  <h1 class="hero-title hero-slogan">
+    <span data-lang="zh">人生如逆旅，我亦是行人。</span>
+    <span data-lang="en">Vita est sicut iter adversum, et ego sum tantummodo viator vulgaris in hoc itinere.</span>
   </h1>
 
   <p class="hero-lede">
     <span data-lang="zh">
-      我是一名在金融与安全行业工作多年的后端工程师，工作覆盖云服务、大规模数据系统、算法与架构设计——
+      我是一名在金融与安全行业工作多年的后端工程师，工作覆盖云服务、大规模数据系统、算法与架构设计，
       把复杂需求变成可靠、安全、可维护的平台。
     </span>
     <span data-lang="en">
       I'm a backend engineer with years of experience in the financial and security industries.
-      My work spans cloud services, large-scale data systems, algorithms, and architecture design —
+      My work spans cloud services, large-scale data systems, algorithms, and architecture design,
       turning complex requirements into reliable, secure, and maintainable platforms.
     </span>
   </p>
@@ -51,60 +51,22 @@ description: "Backend engineer with years of experience in finance and security,
     <a class="text-link" href="{{ '/archive.html' | relative_url }}">{% include bilingual.html zh="全部归档" en="Full archive" %} <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="post-grid">
-    {% for post in site.posts limit: 6 %}
-      <a class="post-card reveal" href="{{ post.url | relative_url }}">
-        <span class="post-card-date">{{ post.date | date: "%Y.%m.%d" }}</span>
-        <h3>{{ post.title | escape }}</h3>
+  <div class="note-list">
+    {% for post in site.posts limit: 8 %}
+      <a class="note-row reveal" href="{{ post.url | relative_url }}">
+        <div class="note-row-top">
+          <span class="note-row-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+          <span class="note-row-tags">
+            {% for tag in post.tags limit: 3 %}
+              {{ tag }}{% unless forloop.last %} · {% endunless %}
+            {% endfor %}
+          </span>
+        </div>
+        <h3 class="note-row-title">{{ post.title | escape }}</h3>
         {% if post.description %}
-          <p>{{ post.description | escape }}</p>
+          <p class="note-row-summary">{{ post.description | escape }}</p>
         {% endif %}
-        <span class="post-card-tags">
-          {% for tag in post.tags limit: 2 %}
-            {{ tag }}{% unless forloop.last %} · {% endunless %}
-          {% endfor %}
-        </span>
       </a>
     {% endfor %}
-  </div>
-</section>
-
-<section class="home-section about-strip reveal">
-  <div class="about-strip-main">
-    <div data-lang="zh">
-      <p class="eyebrow">方法</p>
-      <h2>架构是一种关怀。</h2>
-      <p>
-        我在意那些不性感的部分：清晰的边界、可预测的失败模式，以及上线多年后仍然能被理解的系统。
-      </p>
-    </div>
-    <div data-lang="en">
-      <p class="eyebrow">Approach</p>
-      <h2>Architecture is a form of care.</h2>
-      <p>
-        I care about the unglamorous parts: clear boundaries, predictable failure modes,
-        and systems that remain understandable years after launch.
-      </p>
-    </div>
-  </div>
-  <div class="about-strip-aside">
-    <div data-lang="zh">
-      <p class="eyebrow">关注</p>
-      <ul class="focus-list">
-        <li>安全的云平台</li>
-        <li>数据密集型系统</li>
-        <li>有韧性的架构</li>
-        <li>务实的算法</li>
-      </ul>
-    </div>
-    <div data-lang="en">
-      <p class="eyebrow">Focus</p>
-      <ul class="focus-list">
-        <li>Secure cloud platforms</li>
-        <li>Data-intensive systems</li>
-        <li>Resilient architecture</li>
-        <li>Practical algorithms</li>
-      </ul>
-    </div>
   </div>
 </section>

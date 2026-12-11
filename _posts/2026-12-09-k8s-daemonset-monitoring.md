@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "用自制 DaemonSet 做节点监控：从清单到落地"
-description: "不依赖现成 exporter，自己写一个每节点运行的监控 Pod：hostNamespace、hostPath、RBAC、调度、升级和踩坑点。"
+description: "不依赖现成 exporter，自己写一个每节点运行的监控 Pod：hostNamespace、hostPath、RBAC、调度、升级和常见问题。"
 tags: [Kubernetes, Monitoring, DaemonSet]
 ---
 
@@ -15,7 +15,7 @@ DaemonSet 的语义很明确：每个符合条件的节点上运行一个 Pod。
 
 ## 关键能力：宿主命名空间和宿主路径
 
-节点监控通常需要看到宿主机，而不是容器自己的视图。常见配置包括：
+节点监控通常需要宿主机的视图；容器自身的视图不够用。常见配置包括：
 
 - `hostPID: true`：看到宿主机进程；
 - `hostNetwork: true`：使用节点网络命名空间，方便访问节点本地服务或绑定固定端口；
@@ -24,7 +24,7 @@ DaemonSet 的语义很明确：每个符合条件的节点上运行一个 Pod。
 
 这些能力会扩大 Pod 的权限边界，所以要遵循最小权限原则：能只读就只读，能不用 privileged 就不用，镜像里不要跑不必要的进程。
 
-一个简化后的清单骨架如下：
+一个简化后的清单示例如下：
 
 ```yaml
 apiVersion: apps/v1
@@ -107,7 +107,7 @@ spec:
 
 调度方面，DaemonSet 默认会避开有污点的节点；如果你要采集控制平面节点，需要显式加 toleration。给 Pod 设置 `priorityClassName` 和资源 request，可以降低节点压力下被驱逐的概率。更新策略建议限制 `maxUnavailable`，先在一小批节点上验证，再逐步放开。
 
-## 落地时的坑
+## 落地时的常见问题
 
 - 宿主路径在不同发行版和容器运行时上可能不一致，镜像要做兼容和降级；
 - `hostPID` 和 `privileged` 会带来安全审计问题，生产环境要明确边界；
@@ -118,4 +118,4 @@ spec:
 
 ## 小结
 
-自制 DaemonSet 监控 Pod 的难点不在 YAML，而在权限边界、宿主兼容性、指标质量和升级策略。先把采集范围、指标契约和故障模型定清楚，再决定要不要上更复杂的采集框架。对多数集群来说，一个克制的节点 agent，加上规范的指标和告警，已经能解决大部分问题。
+自制 DaemonSet 监控 Pod 的 YAML 只是表面；难点在权限边界、宿主兼容性、指标质量和升级策略。先把采集范围、指标契约和故障模型定清楚，再决定要不要上更复杂的采集框架。对多数集群来说，一个克制的节点 agent，加上规范的指标和告警，已经能解决大部分问题。
