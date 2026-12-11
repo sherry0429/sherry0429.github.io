@@ -3,10 +3,19 @@ layout: default
 ---
 <article class="post">
   <header class="post-header">
-    <p class="eyebrow">{% if page.collection == "novels" %}Chapter{% else %}Field note{% endif %}</p>
+    <p class="eyebrow">
+      {% if page.collection == "novels" %}
+        {% include bilingual.html zh="章节" en="Chapter" %}
+      {% else %}
+        {% include bilingual.html zh="技术笔记" en="Field note" %}
+      {% endif %}
+    </p>
     <h1 class="post-title">{{ page.title | escape }}</h1>
     <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">
+        <span data-lang="zh">{{ page.date | date: "%Y年%-m月%-d日" }}</span>
+        <span data-lang="en">{{ page.date | date: "%B %-d, %Y" }}</span>
+      </time>
       <span class="meta-sep" aria-hidden="true">·</span>
       {% include reading-time.html %}
       <span class="meta-sep" aria-hidden="true">·</span>

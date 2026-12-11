@@ -2,13 +2,13 @@
   <div class="footer-inner">
     <div class="footer-identity">
       <span class="footer-mark" aria-hidden="true">M</span>
-      <p>{{ site.description }}</p>
+      <p>{% include bilingual.html zh="在金融、安全、云、数据、算法与架构之间工作的后端工程师。" en=site.description %}</p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer">
-      <a href="{{ '/archive.html' | relative_url }}">Archive</a>
-      <a href="{{ '/novels.html' | relative_url }}">Novels</a>
-      <a href="{{ '/resume.html' | relative_url }}">Résumé</a>
+      <a href="{{ '/archive.html' | relative_url }}">{% include bilingual.html zh="归档" en="Archive" %}</a>
+      <a href="{{ '/novels.html' | relative_url }}">{% include bilingual.html zh="小说" en="Novels" %}</a>
+      <a href="{{ '/resume.html' | relative_url }}">{% include bilingual.html zh="简历" en="Résumé" %}</a>
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </nav>
 

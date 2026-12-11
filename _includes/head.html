@@ -12,12 +12,27 @@
   <script>
     (function () {
       document.documentElement.classList.add('js');
+
       try {
-        var stored = localStorage.getItem('theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var storedTheme = localStorage.getItem('theme');
+        var theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (error) {
         document.documentElement.setAttribute('data-theme', 'light');
+      }
+
+      try {
+        var storedLanguage = localStorage.getItem('site-language');
+        var cachedIpLanguage = sessionStorage.getItem('site-language-ip');
+        if (storedLanguage !== 'zh' && storedLanguage !== 'en') storedLanguage = null;
+        if (cachedIpLanguage !== 'zh' && cachedIpLanguage !== 'en') cachedIpLanguage = null;
+        var browserLanguage = (navigator.language || '').toLowerCase();
+        var language = storedLanguage || cachedIpLanguage || (browserLanguage.indexOf('zh') === 0 ? 'zh' : 'en');
+        document.documentElement.setAttribute('data-lang', language);
+        document.documentElement.setAttribute('lang', language === 'zh' ? 'zh-CN' : 'en');
+      } catch (error) {
+        document.documentElement.setAttribute('data-lang', 'zh');
+        document.documentElement.setAttribute('lang', 'zh-CN');
       }
     })();
   </script>

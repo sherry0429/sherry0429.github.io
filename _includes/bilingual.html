@@ -1,0 +1,3 @@
+{% assign zh_text = include.zh | default: include.fallback %}
+{% assign en_text = include.en | default: include.fallback %}
+<span data-lang="zh">{{ zh_text | escape }}</span><span data-lang="en">{{ en_text | escape }}</span>

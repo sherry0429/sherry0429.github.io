@@ -52,6 +52,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html[data-lang="zh"] [data-lang="en"],
+html[data-lang="en"] [data-lang="zh"] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -311,6 +316,16 @@ hr {
   background: var(--accent-soft);
 }
 
+.lang-toggle {
+  width: auto;
+  min-width: 44px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
 .theme-toggle .icon-moon {
   display: none;
 }
@@ -319,7 +334,17 @@ hr {
   display: none;
 }
 
-[data-theme="dark"] .theme-toggle .icon-moon {
+[data-theme="dark"] .lang-toggle {
+  width: auto;
+  min-width: 44px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.theme-toggle .icon-moon {
   display: block;
 }
 
@@ -1540,6 +1565,30 @@ body.layout-post .reading-progress {
 
   .footer-identity {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lang-toggle {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .header-inner .brand-name {
+    max-width: 100px;
   }
 }
 

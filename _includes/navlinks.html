@@ -1,14 +1,26 @@
 {% if page.previous.url or page.next.url %}
-  <nav class="post-nav" aria-label="{% if page.collection == 'novels' %}Chapter navigation{% else %}Post navigation{% endif %}">
+  <nav class="post-nav" aria-label="Post navigation">
     {% if page.previous.url %}
       <a class="post-nav-card post-nav-prev" href="{{ page.previous.url | relative_url }}">
-        <span class="post-nav-label">{% if page.collection == 'novels' %}Previous chapter{% else %}Previous note{% endif %}</span>
+        <span class="post-nav-label">
+          {% if page.collection == 'novels' %}
+            {% include bilingual.html zh="上一章" en="Previous chapter" %}
+          {% else %}
+            {% include bilingual.html zh="上一篇" en="Previous note" %}
+          {% endif %}
+        </span>
         <span class="post-nav-title">{{ page.previous.title | escape }}</span>
       </a>
     {% endif %}
     {% if page.next.url %}
       <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}">
-        <span class="post-nav-label">{% if page.collection == 'novels' %}Next chapter{% else %}Next note{% endif %}</span>
+        <span class="post-nav-label">
+          {% if page.collection == 'novels' %}
+            {% include bilingual.html zh="下一章" en="Next chapter" %}
+          {% else %}
+            {% include bilingual.html zh="下一篇" en="Next note" %}
+          {% endif %}
+        </span>
         <span class="post-nav-title">{{ page.next.title | escape }}</span>
       </a>
     {% endif %}

@@ -3,10 +3,10 @@ layout: default
 ---
 <section class="error-page">
   <p class="error-code" aria-hidden="true">404</p>
-  <h1 class="error-title">This page has drifted.</h1>
-  <p class="error-text">The link may be broken, or the page may have moved. Try the archive, or head back home.</p>
+  <h1 class="error-title">{% include bilingual.html zh="页面走丢了" en="This page has drifted." %}</h1>
+  <p class="error-text">{% include bilingual.html zh="链接可能已经失效，或者页面已经移动。可以试试归档，或者回到首页。" en="The link may be broken, or the page may have moved. Try the archive, or head back home." %}</p>
   <div class="error-actions">
-    <a class="button button-primary" href="{{ '/' | relative_url }}">Back home</a>
-    <a class="button button-ghost" href="{{ '/archive.html' | relative_url }}">Browse archive</a>
+    <a class="button button-primary" href="{{ '/' | relative_url }}">{% include bilingual.html zh="返回首页" en="Back home" %}</a>
+    <a class="button button-ghost" href="{{ '/archive.html' | relative_url }}">{% include bilingual.html zh="浏览归档" en="Browse archive" %}</a>
   </div>
 </section>

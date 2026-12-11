@@ -1,4 +1,7 @@
 {% assign text = content | strip_html | strip_newlines %}
 {% assign char_count = text | size %}
 {% assign minutes = char_count | divided_by: 500 | plus: 1 %}
-<span class="reading-time">{{ minutes }} min read</span>
+<span class="reading-time">
+  <span data-lang="zh">{{ minutes }} 分钟阅读</span>
+  <span data-lang="en">{{ minutes }} min read</span>
+</span>

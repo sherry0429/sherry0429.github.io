@@ -1,8 +1,13 @@
 ---
 layout: page
 title: "Résumé"
+title_zh: "简历"
+title_en: "Résumé"
+eyebrow_zh: "简介"
+eyebrow_en: "Profile"
 description: "Backend engineer with a focus on secure, data-intensive systems and cloud architecture."
-eyebrow: "Profile"
+description_zh: "专注于安全、数据密集型系统与云架构的后端工程师。"
+description_en: "Backend engineer with a focus on secure, data-intensive systems and cloud architecture."
 ---
 
 ## Vita est sicut iter adversum, et ego sum tantummodo viator vulgaris in hoc itinere.
