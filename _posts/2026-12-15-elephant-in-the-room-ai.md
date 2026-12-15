@@ -85,16 +85,16 @@ eval "$payload"
 
 ## 几条新闻
 
-供应链攻击并不新鲜，只是 AI 让提示词也进入了供应链。
+供应链攻击并不新鲜，只是 AI 让提示词也进入了供应链。以下链接指向公开记录或原始报告。
 
-- 2025 年 3 月，GitHub Action `tj-actions/changed-files` 被劫持，标签被指向恶意提交，CI 日志中泄露了 secrets（CVE-2025-30066）。
-- 2024 年，`xz-utils` 被植入后门（CVE-2024-3094）。攻击者通过长期参与维护获得信任，再把恶意代码放进构建流程。
-- 2021 年，npm 包 `ua-parser-js` 被劫持，恶意版本在安装时执行脚本，挖矿并窃取信息。
-- 2018 年，npm 包 `event-stream` 的维护者把发布权交给陌生人，恶意依赖被植入，影响大量下游项目。
-- 2020 年，SolarWinds 的构建系统被入侵，攻击者把后门放进正常发布的更新包，影响范围跨越多层供应链。
-- 2023 年，ChatGPT 插件生态早期就出现过提示词注入：网页内容可以改变插件的后续行为，用户只看到最终回答。
-- 2025 年，GitHub MCP server 出现过提示词注入问题：一个恶意 issue 可以让 agent 读取并泄露私有仓库内容。
-- 2025 年，Microsoft 365 Copilot 的 EchoLeak 漏洞展示了零点击提示词注入：用户不需要点击链接，模型在处理邮件时就会执行隐藏指令。
+- 2025 年 3 月，GitHub Action [`tj-actions/changed-files`](https://www.cve.org/CVERecord?id=CVE-2025-30066) 被劫持，标签被指向恶意提交，CI 日志中泄露了 secrets。
+- 2024 年，[`xz-utils`](https://www.cve.org/CVERecord?id=CVE-2024-3094) 被植入后门。攻击者通过长期参与维护获得信任，再把恶意代码放进构建流程。
+- 2021 年，npm 包 [`ua-parser-js`](https://github.com/faisalman/ua-parser-js/issues/536) 被劫持，恶意版本在安装时执行脚本，挖矿并窃取信息。
+- 2018 年，npm 包 [`event-stream`](https://github.com/dominictarr/event-stream/issues/116) 的维护者把发布权交给陌生人，恶意依赖被植入，影响大量下游项目。
+- 2020 年，[SolarWinds](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a) 的构建系统被入侵，攻击者把后门放进正常发布的更新包，影响范围跨越多层供应链。
+- 2023 年，[ChatGPT 插件](https://openai.com/index/chatgpt-plugins/) 生态早期就出现过[提示词注入](https://simonwillison.net/2022/Sep/12/prompt-injection/)：网页内容可以改变插件的后续行为，用户只看到最终回答。
+- 2025 年，[GitHub MCP server](https://invariantlabs.ai/blog/mcp-github-vulnerability) 出现过提示词注入问题：一个恶意 issue 可以让 agent 读取并泄露私有仓库内容。
+- 2025 年，[Microsoft 365 Copilot 的 EchoLeak](https://www.cve.org/CVERecord?id=CVE-2025-32711) 漏洞展示了零点击提示词注入：用户不需要点击链接，模型在处理邮件时就会执行隐藏指令。
 
 这些新闻的共同点是：攻击发生在信任链上，使用者往往没有直接审查最终执行的代码。
 
